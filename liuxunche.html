@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>温馨提示弹窗</title>
+    <style>
+        .tip-window {
+            position: absolute;
+            width: 83px;
+            height: 20px;
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Microsoft YaHei', sans-serif;
+            font-size: 8px;
+            box-shadow: 0 1px 5px rgba(0,0,0,0.1);
+            z-index: 1000;
+            box-sizing: border-box;
+        }
+        .author {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            font-family: SimSun, 宋体;
+            font-size: 14px;
+            z-index: 1001;
+        }
+        body {
+            margin: 0;
+            height: 100vh;
+            background-color: #f5f5f5;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+    <div class="author">柳寻澈制作</div>
+
+    <script>
+        const tips = [
+            '多喝水哦~', '我真的好爱你', '每天都要元气满满',
+            '我们错过了吗', '保持好心情', '好好爱自己', '我想你了',
+            '梦想成真', '我们还能回到从前吗', '金榜题名',
+            '顺顺利利', '早点休息', '愿所有烦恼都消失',
+            '别熬夜', '今天过得开心嘛', '天冷了，多穿衣服'
+        ];
+
+        const bgColors = [
+            'lightpink', 'skyblue', 'lightgreen', 'lavender',
+            'lightyellow', 'plum', 'coral', 'bisque', 'aquamarine',
+            'mistyrose', 'honeydew', 'lavenderblush', 'oldlace'
+        ];
+
+        const windowWidth = 83;
+        const windowHeight = 20;
+
+        function getVisibleSize() {
+            return {
+                width: window.innerWidth,
+                height: window.innerHeight
+            };
+        }
+
+        function createTipWindow() {
+            const { width: screenWidth, height: screenHeight } = getVisibleSize();
+            const tipDiv = document.createElement('div');
+            tipDiv.className = 'tip-window';
+            
+            tipDiv.textContent = tips[Math.floor(Math.random() * tips.length)];
+            tipDiv.style.backgroundColor = bgColors[Math.floor(Math.random() * bgColors.length)];
+            
+            const maxX = screenWidth - windowWidth;
+            const maxY = screenHeight - windowHeight;
+            const x = Math.max(0, Math.floor(Math.random() * maxX));
+            const y = Math.max(0, Math.floor(Math.random() * maxY));
+            tipDiv.style.left = `${x}px`;
+            tipDiv.style.top = `${y}px`;
+            
+            document.body.appendChild(tipDiv);
+        }
+
+        const totalWindows = 520;
+        let count = 0;
+        // 弹窗间隔从15ms改为45ms，速度减少三倍
+        const interval = setInterval(() => {
+            createTipWindow();
+            count++;
+            if (count >= totalWindows) {
+                clearInterval(interval);
+            }
+        }, 45);
+
+        window.addEventListener('resize', () => {
+            if (count < totalWindows) return;
+            const { width: screenWidth, height: screenHeight } = getVisibleSize();
+            document.querySelectorAll('.tip-window').forEach(window => {
+                const maxX = screenWidth - windowWidth;
+                const maxY = screenHeight - windowHeight;
+                window.style.left = `${Math.max(0, Math.floor(Math.random() * maxX))}px`;
+                window.style.top = `${Math.max(0, Math.floor(Math.random() * maxY))}px`;
+            });
+        });
+    </script>
+</body>
+</html>
